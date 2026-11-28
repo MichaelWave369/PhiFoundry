@@ -1,9 +1,9 @@
-# R0.9 React discovery and portfolio demo
+# R0.10 React discovery and portfolio demo
 
 The GitHub Pages site is a static React/Vite prototype using fictional fixtures only. Search, resource filtering, review-only compatibility, consent withdrawal simulation and an introduction safeguard preview are client-side. No signup, account, persistence, real identity verification, external contact, analytics, money or backend exists. Refresh resets all state. The private portfolio tab accepts a pseudonymous draft and supports an explicit, reviewed JSON download. No persistence or portfolio upload is performed by the app; leaving the portfolio tab clears its draft. Private scratchpad notes and unexpected fields are excluded from exports. Avoid sensitive or personal information. Downloaded files are controlled by the visitor and are not deleted by clearing the worksheet.
 
 ## Local
-Node 22: npm install, npm test, npm run dev. npm run build generates dist; npm run preview serves the build. Direct dependencies are exact-pinned; the dependency lockfile still needs to be generated and reviewed in a networked environment before switching to npm ci. No production readiness claim.
+Node 22: npm install, npm test, npm run dev. npm run build generates dist; npm run preview serves the build. Direct dependencies are exact-pinned. CI generates a candidate lock when absent, publishes it for review, and uses npm ci. Deployment requires the lockfile to be committed. See VALIDATION.md. No production readiness claim.
 
 ## GitHub Pages
 Repository Settings > Pages > Build and deployment > Source: GitHub Actions. Merge the reviewed PR into main and monitor the Validate and deploy PhiFoundry workflow. The expected project URL is https://michaelwave369.github.io/PhiFoundry/ (not confirmed live until deployment succeeds). Relative Vite base supports project paths; no router or backend needed. PR validation never deploys.
