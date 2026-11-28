@@ -1,0 +1,9 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {gates,evaluateReadiness,readinessDraft} from '../src/readiness.js';
+const all=gates.map(g=>({id:g.id,state:'reviewed',evidence:'Fictional receipt',reviewer:'Fictional reviewer'}));
+test('nine unique required gates, default held',()=>{assert.equal(new Set(gates.map(g=>g.id)).size,9);const r=evaluateReadiness([]);assert.equal(r.remaining.length,9);assert.equal(r.launch,'held')});
+test('even all reviewed declarations cannot authorize launch',()=>{const r=evaluateReadiness(all);assert.equal(r.reviewedCount,9);assert.equal(r.remaining.length,0);assert.equal(r.launch,'held')});
+test('proposed is not reviewed and omitted is missing',()=>{const r=evaluateReadiness([{id:'privacy',state:'proposed'}]);assert.equal(r.reviewedCount,0);assert.equal(r.remaining.length,9)});
+test('rejects unknown duplicate and unauthorized states',()=>{assert.throws(()=>evaluateReadiness([{id:'unknown',state:'reviewed'}]));assert.throws(()=>evaluateReadiness([all[0],all[0]]));assert.throws(()=>evaluateReadiness([{...all[0],state:'approved'}]))});
+test('reviewed requires bounded evidence and reviewer',()=>{for(const patch of [{evidence:' '},{reviewer:''},{evidence:'x'.repeat(501)},{reviewer:'x'.repeat(81)}])assert.throws(()=>evaluateReadiness([{...all[0],...patch}]))});
+test('malformed collection rejected',()=>{assert.throws(()=>evaluateReadiness(null));assert.throws(()=>evaluateReadiness([null]));assert.throws(()=>evaluateReadiness([...all,all[0]]))});
+test('rehearsal export consent, fixture and minimal data',()=>{assert.throws(()=>readinessDraft(all,false));const r=readinessDraft(all,true);assert.equal(r.fixture,true);assert.equal(r.launch,'held');assert.equal(r.publication,'not-published');assert.ok(!JSON.stringify(r).includes('Fictional reviewer'));assert.ok(!JSON.stringify(r).includes('Fictional receipt'))});

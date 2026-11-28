@@ -1,23 +1,23 @@
-# Nine-phase roadmap
+# Prototype roadmap and pilot gates
 
-Each phase requires an evidence receipt, documented limitations and review before promotion. All phases are planned, except the initial foundation proposal once accepted.
+R0.1–R0.8 are merged prototype increments. R0.9 is a governance/readiness proposal until reviewed and merged. None of the releases constitutes approval for actual participants.
 
-| Phase | Deliverable | Acceptance gate |
-| --- | --- | --- |
-| 1 | Charter, architecture, trust model | Maintainer review; preserve existing license; explicit exclusions |
-| 2 | Offline builder portfolios | Synthetic profiles, consent states, schema validation, withdrawal tests |
-| 3 | Evidence ingestion | Read-only opt-in GitHub adapter, source snapshots, attribution, failure tests, non-GitHub evidence |
-| 4 | Claim review | Evidence status transitions, independent review, disputes, no human-value score |
-| 5 | Backer and offer profiles | Synthetic offers, identity vs offer assurance, expiration, fraud-report workflow |
-| 6 | Explainable matching | Need/offer compatibility, missing-data explanations, no ranking by money, mutual consent |
-| 7 | Resource exchange pilot | Nonbinding hardware/compute/mentorship introductions, safety and capacity checks |
-| 8 | Milestone receipts | Consent-aware fulfillment records, correction/withdrawal, privacy and audit tests |
-| 9 | Community governance and optional adapters | Ratified governance, security review, interface tests, independent fallback |
+| Release | Prototype capability | Remaining production gap |
+|---|---|---|
+| R0.1 | Founding charter | Ratification and operators |
+| R0.2 | Static React discovery | Browser and reproducible build checks |
+| R0.3 | Local portfolio export | Authenticated ownership and storage |
+| R0.4 | Source-linked claims | Independent verification and attribution |
+| R0.5 | Local review drafts | Moderation, appeals and reviewer identity |
+| R0.6 | Resource offer drafts | Capacity, terms and backer assurance |
+| R0.7 | Local compatibility | Actual bilateral consent and introductions |
+| R0.8 | Local claim history | Durable authenticated event replay |
+| R0.9 | Readiness rehearsal and governance proposals | All nine real launch gates held |
 
 ## Next executable milestone
 
-R0.2: build offline versioned models, a synthetic fixture with proven/emerging/collaborative builder examples, and unit tests for invalid records, consent, visibility and withdrawal. No real personal data, live credentials or money.
+R0.10: reproducible lockfile, dependency review and browser end-to-end regression of the synthetic workflows. Then design the authenticated local backend, consent and storage lifecycle. See [pilot gates](PILOT.md). Do not enable onboarding or claim external integration until independently approved.
 
-## Explicit non-goals
+## Non-goals
 
-No fundraising launch, payment integration, equity marketplace, financial return projections, identity certification, automated reputation score or production claims in R0.1–R0.2.
+No payment integration, equity marketplace, financial returns, identity certification, automated human-value score or production readiness claims. No mandatory ecosystem dependencies.
