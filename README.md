@@ -16,9 +16,9 @@ Talent is distributed more widely than opportunity. A working prototype, reprodu
 - Traceable milestones, review and appeals, with privacy and withdrawal controls.
 - Open interfaces for optional ecosystem integrations.
 
-## Current status: R0.2 static discovery prototype
+## Current status: R0.3 private portfolio prototype
 
-This repository defines the charter, architecture, trust model and roadmap and includes a fictional, client-side React discovery demo. See [demo setup and GitHub Pages deployment](docs/REACT_DEMO.md). It is not a live marketplace, verification provider, payment processor, investment intermediary or operating grant program. No users, funding commitments, or integrations are represented as real.
+This repository defines the charter, architecture, trust model and roadmap and includes a fictional, client-side React discovery demo and an in-memory portfolio worksheet with consent-gated JSON download. Worksheets are not uploaded or published. See [demo setup and GitHub Pages deployment](docs/REACT_DEMO.md). It is not a live marketplace, verification provider, payment processor, investment intermediary or operating grant program. No users, funding commitments, or integrations are represented as real.
 
 Read [the charter](docs/CHARTER.md), [architecture](docs/ARCHITECTURE.md), [trust and safety](docs/TRUST.md), [roadmap](docs/ROADMAP.md) and [contributing](CONTRIBUTING.md).
 
