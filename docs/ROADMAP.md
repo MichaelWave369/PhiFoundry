@@ -1,6 +1,6 @@
 # Prototype roadmap and pilot gates
 
-R0.1–R0.8 are merged prototype increments. R0.9 is a governance/readiness proposal until reviewed and merged. None of the releases constitutes approval for actual participants.
+R0.1–R0.9 are merged prototype increments. R0.10 introduces build and browser validation; the lock and CI evidence must be reviewed before merging. None of the releases constitutes approval for actual participants.
 
 | Release | Prototype capability | Remaining production gap |
 |---|---|---|
@@ -16,7 +16,7 @@ R0.1–R0.8 are merged prototype increments. R0.9 is a governance/readiness prop
 
 ## Next executable milestone
 
-R0.10: reproducible lockfile, dependency review and browser end-to-end regression of the synthetic workflows. Then design the authenticated local backend, consent and storage lifecycle. See [pilot gates](PILOT.md). Do not enable onboarding or claim external integration until independently approved.
+R0.10: review and commit the generated dependency lockfile, inspect audit output and pass Chromium workflow tests. R0.11: design the authenticated local backend, consent and storage lifecycle. See [pilot gates](PILOT.md). Do not enable onboarding or claim external integration until independently approved.
 
 ## Non-goals
 
