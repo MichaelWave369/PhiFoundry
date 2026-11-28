@@ -4,3 +4,5 @@
 .evidence-editor{border:1px solid #42635c;border-radius:10px;padding:1rem;margin:1rem 0}.evidence-editor h3{margin-top:0}.evidence-records{display:grid;gap:.7rem;margin-top:1rem}.evidence-records article{padding:.8rem}.evidence-records article button{margin-top:.6rem}
 
 .review-actions{display:flex;flex-wrap:wrap;align-items:end;gap:.7rem;margin:1rem 0}.review-actions label{display:flex;flex-direction:column;gap:.35rem;min-width:0}.review-actions input{width:100%;max-width:100%}.portfolio-form .review-check{flex-direction:row;align-items:flex-start}.review-check input{margin-top:.4rem;accent-color:#77d9bc}
+
+.ledger-events{padding-left:1.5rem;overflow-wrap:anywhere}.ledger-events li{border-bottom:1px solid #42635c;padding:.65rem 0}.ledger-events small{display:block}.ledger-events p{margin:.35rem 0}
