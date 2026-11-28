@@ -1,0 +1,35 @@
+# Φ PhiFoundry
+
+**Fund the builders. Not the promises.**
+
+An independent, open-source human potential discovery network connecting builders, researchers, inventors and creators with ethical backers, collaborators and resources.
+
+## Why
+
+Talent is distributed more widely than opportunity. A working prototype, reproducible experiment, repair, craft or demonstrated learning should speak louder than prestige, followers or polished pitches. Lack of equipment or public work should not disqualify a person.
+
+## What we intend to build
+
+- Evidence portfolios for proven, emerging and collaborative builders, including non-software work.
+- Backer profiles with transparent offers of equipment, compute, mentorship, grants or collaboration.
+- Explainable, consent-based matching and bilateral accountability.
+- Traceable milestones, review and appeals, with privacy and withdrawal controls.
+- Open interfaces for optional ecosystem integrations.
+
+## Current status: R0.1 foundation proposal
+
+This repository currently defines the charter, architecture, trust model and roadmap. It is not a live marketplace, verification provider, payment processor, investment intermediary or operating grant program. No users, funding commitments, or integrations are represented as real.
+
+Read [the charter](docs/CHARTER.md), [architecture](docs/ARCHITECTURE.md), [trust and safety](docs/TRUST.md), [roadmap](docs/ROADMAP.md) and [contributing](CONTRIBUTING.md).
+
+## Funding boundary
+
+Initial development is discovery and introductions only, with no custody, payment handling, equity offers, investment recommendations, success fees or promises of returns. Grants and donations may be described as nonbinding interests; any later transactional service requires separate governance, security and jurisdiction-specific legal review.
+
+## Principles
+
+People Above Profit · Ledger Above Ego · Logic Above Lies · Truth Above Slop · Prosperity Without Exploitation.
+
+**Build for tomorrow. Empower people today.**
+
+MIT licensed; see [LICENSE](LICENSE).
