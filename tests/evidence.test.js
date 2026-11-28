@@ -1,0 +1,10 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {evidenceRecord,githubRepo,githubObservation} from '../src/evidence.js';import {publicPacket,exportPacket} from '../src/portfolio.js';
+const src='https://github.com/example/project',entry={kind:'github',title:'Example',claim:'I wrote tests',source:src},data={private:false,html_url:src,full_name:'example/project',fork:false,archived:false,language:'Rust'},at='2026-11-27T00:00:00Z';
+const draft={name:'Example',field:'Research',goal:'Build',path:'prototype',category:'compute'};
+test('canonical fixed-host request',()=>assert.equal(githubRepo(src).api,'https://api.github.com/repos/example/project'));
+for(const url of ['http://github.com/a/b','https://github.com.evil.com/a/b','https://github.com/a/b?token=x','https://x@github.com/a/b','https://github.com/a/b/issues','https://github.com/a/b.git'])test('rejects unsafe '+url,()=>assert.throws(()=>githubRepo(url)));
+test('non-software with no URL',()=>assert.equal(evidenceRecord({kind:'practical',title:'Repair',claim:'Fixed a radio'}).source,null));
+test('metadata never promotes claim',()=>{const o=githubObservation(src,data,at);const p=publicPacket({...draft,records:[{...entry,observation:o,verification:'verified',privateNotes:'SECRET'}]});assert.equal(p.schema,'phifoundry.portfolio.v2');assert.equal(p.evidence.sources[0].verification,'unverified');assert.equal(p.evidence.sources[0].observation.status,'public-metadata-observed');assert.ok(!JSON.stringify(p).includes('SECRET'))});
+test('private or mismatched metadata rejected',()=>{assert.throws(()=>githubObservation(src,{...data,private:true},at));assert.throws(()=>githubObservation(src,{...data,html_url:'https://github.com/other/project'},at))});
+test('limit and consent',()=>{assert.throws(()=>publicPacket({...draft,records:Array(10).fill(entry)}));assert.throws(()=>exportPacket({...draft,records:[entry]},false));assert.equal(publicPacket(draft).evidence.sources.length,0)});
+test('unknown or forged verification ignored',()=>assert.equal(evidenceRecord({...entry,verification:'verified'}).verification,'unverified'));
